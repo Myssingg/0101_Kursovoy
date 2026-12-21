@@ -1,0 +1,90 @@
+<ui:FluentWindow x:Class="MTOApp.Windows.OperationEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Оформление операции"
+        Width="680" Height="740"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        WindowBackdropType="Mica"
+        ExtendsContentIntoTitleBar="True"
+        WindowCornerPreference="Round">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="DialogTitleBar" Grid.Row="0"
+                     Title="Оформление операции"
+                     ShowMaximize="False" ShowMinimize="False" />
+
+        <ScrollViewer Grid.Row="1" Margin="24,8,24,4" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Оборудование *" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="EquipmentBox" Margin="0,0,0,10"
+                          DisplayMemberPath="Display" SelectedValuePath="Id" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Тип операции *" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="1" Grid.Column="1" x:Name="TypeBox" Margin="0,0,0,10"
+                          DisplayMemberPath="Name" SelectedValuePath="Id" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата операции *" VerticalAlignment="Center" />
+                <DatePicker Grid.Row="2" Grid.Column="1" x:Name="OperationDatePicker" Margin="0,0,0,10"
+                            HorizontalAlignment="Stretch" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Номер документа" VerticalAlignment="Center" />
+                <ui:TextBox Grid.Row="3" Grid.Column="1" x:Name="DocumentNumberBox" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Дата документа" VerticalAlignment="Center" />
+                <DatePicker Grid.Row="4" Grid.Column="1" x:Name="DocumentDatePicker" Margin="0,0,0,10"
+                            HorizontalAlignment="Stretch" />
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Куда: подразделение" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="5" Grid.Column="1" x:Name="DepartmentBox" Margin="0,0,0,10"
+                          DisplayMemberPath="Name" SelectedValuePath="Id" />
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Куда: ответственный" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="6" Grid.Column="1" x:Name="EmployeeBox" Margin="0,0,0,10"
+                          DisplayMemberPath="FullName" SelectedValuePath="Id" />
+
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="Поставщик" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="7" Grid.Column="1" x:Name="SupplierBox" Margin="0,0,0,10"
+                          DisplayMemberPath="Name" SelectedValuePath="Id" />
+
+                <TextBlock Grid.Row="8" Grid.Column="0" Text="Примечание" VerticalAlignment="Top" Margin="0,6,0,0" />
+                <ui:TextBox Grid.Row="8" Grid.Column="1" x:Name="NoteBox"
+                            Height="70" AcceptsReturn="True" TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+            </Grid>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" x:Name="ErrorText"
+                   Foreground="#C42B1C" TextWrapping="Wrap"
+                   Margin="24,0,24,0" Visibility="Collapsed" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,10,24,16">
+            <ui:Button Content="Сохранить" Appearance="Primary" Width="120" IsDefault="True"
+                       Margin="0,0,8,0" Click="SaveButton_Click" />
+            <ui:Button Content="Отмена" Width="100" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

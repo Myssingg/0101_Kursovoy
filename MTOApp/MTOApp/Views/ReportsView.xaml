@@ -1,0 +1,109 @@
+<UserControl x:Class="MTOApp.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Отчёты" FontSize="22" FontWeight="SemiBold" />
+
+        <Grid Grid.Row="1" Margin="0,12,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Отчёт:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox Grid.Column="1" x:Name="ReportBox" Width="400"
+                      SelectionChanged="ReportBox_SelectionChanged">
+                <ComboBoxItem Content="Наличие оборудования по подразделениям" />
+                <ComboBoxItem Content="Движение оборудования за период" />
+                <ComboBoxItem Content="Оборудование, закреплённое за сотрудником" />
+            </ComboBox>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <StackPanel x:Name="DepartmentPanel" Orientation="Horizontal">
+                <TextBlock Text="Подразделение:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="DepartmentBox" Width="280"
+                          ItemsSource="{Binding DepartmentOptions}" DisplayMemberPath="Name" />
+            </StackPanel>
+
+            <StackPanel x:Name="PeriodPanel" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBlock Text="Период:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <DatePicker x:Name="DateFromPicker" Width="130" />
+                <TextBlock Text="–" VerticalAlignment="Center" Margin="8,0,8,0" />
+                <DatePicker x:Name="DateToPicker" Width="130" />
+            </StackPanel>
+
+            <StackPanel x:Name="EmployeePanel" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBlock Text="Сотрудник:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="EmployeeBox" Width="280"
+                          ItemsSource="{Binding EmployeeOptions}" DisplayMemberPath="Name" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,10">
+            <ui:Button Content="Сформировать" Appearance="Primary" Margin="0,0,8,0" Click="GenerateButton_Click" />
+            <ui:Button Content="Экспорт CSV" Margin="0,0,8,0" Click="ExportCsv_Click" />
+            <ui:Button Content="Экспорт Excel" Margin="0,0,8,0" Click="ExportXlsx_Click" />
+            <ui:Button Content="Экспорт PDF" Click="ExportPdf_Click" />
+        </StackPanel>
+
+        <Grid Grid.Row="4">
+            <ui:DataGrid x:Name="PresenceGrid" ItemsSource="{Binding Presence}"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         SelectionMode="Single" HeadersVisibility="All" GridLinesVisibility="Horizontal"
+                         UseLayoutRounding="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Инв. номер" Binding="{Binding InventoryNumber}" Width="Auto" />
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Вид" Binding="{Binding EquipmentType.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Статус" Binding="{Binding EquipmentStatus.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Подразделение" Binding="{Binding Department.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Ответственный" Binding="{Binding ResponsibleEmployee.FullName}" Width="Auto" />
+                    <DataGridTextColumn Header="Дата поступления" Binding="{Binding PurchaseDate, StringFormat=dd.MM.yyyy}" Width="Auto" />
+                    <DataGridTextColumn Header="Стоимость" Binding="{Binding Price, StringFormat=N2}" Width="Auto" />
+                </DataGrid.Columns>
+            </ui:DataGrid>
+
+            <ui:DataGrid x:Name="MovementGrid" ItemsSource="{Binding Movement}" Visibility="Collapsed"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         SelectionMode="Single" HeadersVisibility="All" GridLinesVisibility="Horizontal"
+                         UseLayoutRounding="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding OperationDate, StringFormat=dd.MM.yyyy}" Width="Auto" />
+                    <DataGridTextColumn Header="Инв. номер" Binding="{Binding Equipment.InventoryNumber}" Width="Auto" />
+                    <DataGridTextColumn Header="Оборудование" Binding="{Binding Equipment.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Тип" Binding="{Binding OperationType.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Документ" Binding="{Binding DocumentNumber}" Width="Auto" />
+                    <DataGridTextColumn Header="Откуда" Binding="{Binding FromDepartment.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Куда" Binding="{Binding ToDepartment.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Статус" Binding="{Binding OperationStatus.Name}" Width="Auto" />
+                </DataGrid.Columns>
+            </ui:DataGrid>
+
+            <ui:DataGrid x:Name="EmployeeGrid" ItemsSource="{Binding ByEmployee}" Visibility="Collapsed"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         SelectionMode="Single" HeadersVisibility="All" GridLinesVisibility="Horizontal"
+                         UseLayoutRounding="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Инв. номер" Binding="{Binding InventoryNumber}" Width="Auto" />
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Вид" Binding="{Binding EquipmentType.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Статус" Binding="{Binding EquipmentStatus.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Подразделение" Binding="{Binding Department.Name}" Width="Auto" />
+                    <DataGridTextColumn Header="Ответственный" Binding="{Binding ResponsibleEmployee.FullName}" Width="Auto" />
+                    <DataGridTextColumn Header="Дата поступления" Binding="{Binding PurchaseDate, StringFormat=dd.MM.yyyy}" Width="Auto" />
+                    <DataGridTextColumn Header="Стоимость" Binding="{Binding Price, StringFormat=N2}" Width="Auto" />
+                </DataGrid.Columns>
+            </ui:DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

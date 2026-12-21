@@ -1,0 +1,65 @@
+<ui:FluentWindow x:Class="MTOApp.Windows.UserEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Пользователь"
+        Width="480" Height="600"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        WindowBackdropType="Mica"
+        ExtendsContentIntoTitleBar="True"
+        WindowCornerPreference="Round">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="DialogTitleBar" Grid.Row="0" Title="Пользователь"
+                     ShowMaximize="False" ShowMinimize="False" />
+
+        <StackPanel Grid.Row="1" Margin="24,12,24,0">
+            <TextBlock Text="Логин *" Margin="0,0,0,4" />
+            <ui:TextBox x:Name="LoginBox" Margin="0,0,0,12" />
+
+            <TextBlock Text="Роль *" Margin="0,0,0,4" />
+            <ComboBox x:Name="RoleBox" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,12" />
+
+            <TextBlock Text="Сотрудник" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0" x:Name="EmployeeBox"
+                          DisplayMemberPath="FullName" SelectedValuePath="Id" />
+                <ui:Button Grid.Column="1" x:Name="AddEmployeeButton"
+                           Appearance="Secondary"
+                           Margin="8,0,0,0"
+                           Padding="12,0"
+                           VerticalAlignment="Stretch"
+                           Click="AddEmployeeButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="PersonAdd24" FontSize="16" Margin="0,0,6,0" />
+                        <TextBlock Text="Добавить" VerticalAlignment="Center" />
+                    </StackPanel>
+                </ui:Button>
+            </Grid>
+
+            <TextBlock Text="Пароль" Margin="0,0,0,4" />
+            <ui:PasswordBox x:Name="PasswordBox" RevealButtonEnabled="True" Margin="0,0,0,6" />
+            <TextBlock x:Name="PasswordHint" Foreground="#6B6B6B" TextWrapping="Wrap" FontSize="12" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" x:Name="ErrorText" Foreground="#C42B1C" TextWrapping="Wrap"
+                   Margin="24,8,24,0" Visibility="Collapsed" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,10,24,16">
+            <ui:Button Content="Сохранить" Appearance="Primary" Width="110" IsDefault="True"
+                       Margin="0,0,8,0" Click="SaveButton_Click" />
+            <ui:Button Content="Отмена" Width="90" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>
