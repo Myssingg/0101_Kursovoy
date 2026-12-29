@@ -28,6 +28,11 @@ namespace MTOApp.Views
             {
                 ConfirmButton.Visibility = Visibility.Collapsed;
                 RejectButton.Visibility = Visibility.Collapsed;
+            }
+
+            // печатные формы не предназначены для материально ответственного лица
+            if (AppSession.IsMol)
+            {
                 DocumentButton.Visibility = Visibility.Collapsed;
             }
 
