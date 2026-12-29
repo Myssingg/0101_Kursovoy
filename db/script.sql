@@ -22,6 +22,17 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
+-- Создание учётной записи приложения (если её ещё нет)
+--
+
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mto_app') THEN
+        CREATE ROLE mto_app LOGIN PASSWORD 'mto_app';
+    END IF;
+END $$;
+
+--
 -- TOC entry 5154 (class 1262 OID 38119)
 -- Name: mtodb; Type: DATABASE; Schema: -; Owner: postgres
 --
